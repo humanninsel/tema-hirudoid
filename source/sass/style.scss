@@ -176,7 +176,7 @@ a {
     }
 
     &.tns-nav-active {
-      
+
 
       background: linear-gradient(90deg, #008BE0 0%, #001F84 40%, #753687 90%);
 
@@ -195,4 +195,13 @@ a {
   z-index: 10;
 }
 
-@import "footer", "header", "home";
+.internal-page-header {
+  margin-top: 150px;
+  margin-bottom: 50px;
+
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    margin-top: 100px;
+  }
+}
+
+@import "footer", "header", "home", "duvidas", "contato", "ondecomprar", "blog", "prodtuos";

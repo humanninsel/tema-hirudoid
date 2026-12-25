@@ -1,0 +1,269 @@
+// ==========================================
+// VARIÁVEIS DE CORES DO LAYOUT
+// ==========================================
+$navy-primary: #05286a; // Azul-marinho dos títulos, botão e ícones
+$navy-hover: #031b49;
+$bg-form-section: #f7f9fc; // Fundo cinza-azulado muito claro da área do formulário
+$bg-channels: #eef3fa; // Fundo azul-claro suave da faixa de canais inferior
+$input-bg: #e3ebf7; // Fundo azul-gelo dos inputs conforme a imagem
+$input-bg-focus: #dbe5f5;
+$text-dark: #1e293b;
+$text-muted: #475569;
+$error-color: #dc2626;
+$success-color: #16a34a;
+
+$font-family: 'Montserrat', 'Inter', sans-serif;
+
+// ==========================================
+// CONTAINER ESTREITO CENTRALIZADO
+// ==========================================
+.contact-page-main {
+    font-family: $font-family;
+
+    .contact-narrow-container {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 0 20px;
+    }
+}
+
+// ==========================================
+// 1. SEÇÃO DO FORMULÁRIO ("FALE CONOSCO")
+// ==========================================
+.contact-form-section {
+    background-color: $bg-form-section;
+    padding: 56px 0 64px;
+
+    .section-heading {
+        text-align: center;
+        margin-bottom: 36px;
+
+        .section-title {
+            color: $navy-primary;
+            font-size: 26px;
+            font-weight: 800;
+            margin: 0 0 10px 0;
+        }
+
+        .section-subtitle {
+            color: $text-muted;
+            font-size: 14px;
+            line-height: 1.5;
+            margin: 0;
+        }
+    }
+}
+
+// --- Customização do Contact Form 7 ---
+.hirudoid-cf7-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+
+    .form-group {
+        width: 100%;
+
+        input[type="text"],
+        input[type="email"],
+        input[type="tel"],
+        textarea {
+            width: 100%;
+            background-color: $input-bg;
+            border: 1px solid transparent;
+            border-radius: 6px;
+            padding: 14px 18px;
+            font-size: 13px;
+            font-weight: 600;
+            font-family: $font-family;
+            color: $text-dark;
+            box-sizing: border-box;
+            outline: none;
+            transition: background-color 0.2s ease, border-color 0.2s ease;
+
+            &::placeholder {
+                color: $navy-primary;
+                font-size: 11.5px;
+                font-weight: 700;
+                letter-spacing: 0.4px;
+                opacity: 0.85;
+            }
+
+            &:focus {
+                background-color: $input-bg-focus;
+                border-color: rgba($navy-primary, 0.35);
+            }
+        }
+
+        textarea {
+            min-height: 150px;
+            resize: vertical;
+        }
+    }
+
+    // Linha do Radio Button ("VOCÊ É UM PROFISSIONAL DA SAÚDE? SIM / NÃO")
+    .form-group--radio {
+        display: flex;
+        align-items: center;
+        flex-wrap: wrap;
+        gap: 24px;
+        padding: 6px 2px;
+
+        .radio-question {
+            color: $navy-primary;
+            font-size: 11.5px;
+            font-weight: 700;
+            letter-spacing: 0.3px;
+        }
+
+        .wpcf7-radio {
+            display: inline-flex;
+            align-items: center;
+            gap: 22px;
+
+            .wpcf7-list-item {
+                margin: 0;
+
+                label {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 7px;
+                    cursor: pointer;
+                    font-size: 11.5px;
+                    font-weight: 700;
+                    color: $text-dark;
+
+                    input[type="radio"] {
+                        accent-color: $navy-primary;
+                        width: 15px;
+                        height: 15px;
+                        margin: 0;
+                        cursor: pointer;
+                    }
+                }
+            }
+        }
+    }
+
+    // Botão Enviar Centralizado
+    .form-submit-center {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        flex-direction: column;
+        margin-top: 10px;
+
+        .btn-hirudoid-submit {
+            background-color: $navy-primary;
+            color: #ffffff;
+            border: none;
+            border-radius: 6px;
+            padding: 12px 44px;
+            font-size: 13.5px;
+            font-weight: 600;
+            font-family: $font-family;
+            cursor: pointer;
+            transition: background-color 0.2s ease, transform 0.15s ease;
+
+            &:hover {
+                background-color: $navy-hover;
+            }
+
+            &:active {
+                transform: scale(0.98);
+            }
+        }
+    }
+}
+
+// Mensagens de Validação do CF7
+.wpcf7 {
+    .wpcf7-not-valid-tip {
+        color: $error-color;
+        font-size: 11.5px;
+        font-weight: 600;
+        margin-top: 4px;
+    }
+
+    .wpcf7-response-output {
+        margin: 20px 0 0 0 !important;
+        padding: 12px 16px !important;
+        border-radius: 6px !important;
+        font-size: 13px !important;
+        text-align: center;
+    }
+}
+
+// ==========================================
+// 2. FAIXA INFERIOR: OUTROS CANAIS DE ATENDIMENTO
+// ==========================================
+.contact-channels-section {
+    background-color: $bg-channels;
+    padding: 52px 0 60px;
+
+    .channels-title {
+        color: $navy-primary;
+        font-size: 18px;
+        font-weight: 700;
+        line-height: 1.4;
+        margin: 0 0 32px 0;
+    }
+
+    .channels-grid {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 32px;
+
+        @media (max-width: 600px) {
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+    }
+
+    .channel-item {
+        display: flex;
+        align-items: center;
+        gap: 16px;
+
+        .channel-icon-circle {
+            width: 46px;
+            height: 46px;
+            background-color: $navy-primary;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+
+            svg {
+                width: 20px;
+                height: 20px;
+                stroke: #ffffff;
+            }
+        }
+
+        .channel-info {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+
+            .channel-label {
+                color: $navy-primary;
+                font-size: 13.5px;
+                font-weight: 700;
+            }
+
+            .channel-value {
+                color: $text-muted;
+                font-size: 14px;
+                font-weight: 500;
+                text-decoration: none;
+                transition: color 0.2s ease;
+
+                &:hover {
+                    color: $navy-primary;
+                    text-decoration: underline;
+                }
+            }
+        }
+    }
+}

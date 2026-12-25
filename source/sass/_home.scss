@@ -147,6 +147,11 @@
       .botoes {
         margin-top: auto;
 
+        .btn-onde-comprar {
+          cursor: pointer;
+          width: 100%;
+        }
+
         .saiba-mais {
           margin-bottom: 12px;
           color: #FFFFFF;
@@ -303,6 +308,256 @@
   }
 }
 
+.produto-popup {
+  position: fixed;
+  inset: auto;
+  margin: 0;
+  padding: 22px 24px 24px;
+  width: min(470px, calc(100vw - 24px));
+  max-height: calc(100dvh - 24px);
+  overflow-y: auto;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  border-radius: 24px;
+  background: linear-gradient(
+    115deg,
+    rgba(0, 139, 224, 0.58) 0%,
+    rgba(0, 31, 132, 0.52) 40%,
+    rgba(117, 54, 135, 0.58) 90%
+  );
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  box-shadow: 0 24px 60px rgba(0, 31, 132, 0.25);
+  z-index: 1055;
+
+  &:is(:popover-open, .\:popover-open, .is-open) {
+    display: block;
+  }
+
+  .produto-popup-close {
+    width: 38px;
+    height: 38px;
+    border-radius: 50%;
+    border: none;
+    background-color: #008BE0;
+    color: #FFFFFF;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 16px;
+    cursor: pointer;
+    transition: background-color 0.2s ease, transform 0.2s ease;
+
+    &:hover {
+      background-color: #001F84;
+      transform: scale(1.05);
+    }
+
+    &:focus-visible {
+      outline: 2px solid #FFFFFF;
+      outline-offset: 2px;
+    }
+  }
+
+  .produto-popup-card {
+    background: #FFFFFF;
+    border-radius: 16px;
+    padding: 24px;
+    box-shadow: 0 4px 24px rgba(0, 31, 132, 0.08);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+
+    .cabecalho-produto {
+      width: 100%;
+      height: 170px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+
+      img {
+        max-height: 100%;
+        width: auto;
+        object-fit: contain;
+      }
+    }
+
+    .tag-produto {
+      margin-bottom: 14px;
+      padding: 5px 14px;
+      width: fit-content;
+      border: 1px solid #C8C8C8;
+      border-radius: 40px;
+      font-family: 'Neulis Sans';
+      font-style: normal;
+      font-weight: 700;
+      font-size: 13.2px;
+      line-height: 17px;
+      color: #008BE0;
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    .titulo-produto {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 31px;
+      margin-bottom: 8px;
+      color: #212121;
+    }
+
+    .mensagem-produto {
+      font-style: normal;
+      font-weight: 700;
+      font-size: 16px;
+      line-height: 145%;
+      color: #616161;
+      margin-bottom: 18px;
+
+      &:empty {
+        display: none;
+      }
+    }
+
+    &.hematomas .tag-produto {
+      color: #008BE0;
+    }
+
+    &.infantil .tag-produto {
+      color: #E5B1AF;
+    }
+
+    &.varizes .tag-produto {
+      color: #EF7029;
+    }
+
+    &.revitaliza .tag-produto {
+      color: #88A369;
+    }
+  }
+
+  .farmacias-lista {
+    --scrollbar-thumb: #008BE0;
+    --scrollbar-track: #E5E7EB;
+
+    width: 100%;
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 12px;
+    max-height: 184px;
+    overflow-y: auto;
+    padding-right: 10px;
+    scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+    scrollbar-width: thin;
+
+    @supports not (scrollbar-color: auto) {
+      scrollbar-width: auto;
+
+      &::-webkit-scrollbar {
+        width: 8px;
+      }
+
+      &::-webkit-scrollbar-thumb {
+        background: var(--scrollbar-thumb);
+        border-radius: 999px;
+      }
+
+      &::-webkit-scrollbar-track {
+        background: var(--scrollbar-track);
+        border-radius: 999px;
+      }
+    }
+
+    @media (max-width: 440px) {
+      grid-template-columns: 1fr;
+    }
+  }
+
+  .farmacia-btn {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    padding: 10px 14px;
+    border: 1.5px solid transparent;
+    border-radius: 50px;
+    background:
+      linear-gradient(#FFFFFF, #FFFFFF) padding-box,
+      linear-gradient(90deg, #008BE0 0%, #753687 100%) border-box;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background 0.2s ease;
+
+    &:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 4px 12px rgba(0, 31, 132, 0.12);
+      background:
+        linear-gradient(#F4F9FE, #F4F9FE) padding-box,
+        linear-gradient(90deg, #008BE0 0%, #753687 100%) border-box;
+    }
+
+    .farmacia-logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      min-width: 0;
+    }
+
+    .farmacia-logo-mark {
+      flex-shrink: 0;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background-color: var(--farmacia-cor, #008BE0);
+      color: #FFFFFF;
+      font-size: 9px;
+      font-weight: 800;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      letter-spacing: 0.02em;
+    }
+
+    .farmacia-logo-nome {
+      font-family: "neulis-sans", "Geist", sans-serif;
+      font-size: 12px;
+      font-weight: 700;
+      color: #212121;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .farmacia-preco {
+      flex-shrink: 0;
+      font-family: "neulis-sans", "Geist", sans-serif;
+      font-size: 12.5px;
+      font-weight: 700;
+      color: #008BE0;
+      white-space: nowrap;
+    }
+  }
+
+  @media (max-width: map-get($grid-breakpoints, lg)) {
+    padding: 18px;
+
+    .produto-popup-card {
+      padding: 18px;
+
+      .cabecalho-produto {
+        height: 130px;
+      }
+    }
+  }
+}
+
+@supports not selector(:popover-open) {
+  .produto-popup[popover]:not(.\:popover-open):not(.is-open) {
+    display: none;
+  }
+}
+
 .blog {
   padding: 90px 0;
 
@@ -355,15 +610,17 @@
         img {
           transition: all 0.3s ease;
           position: absolute;
-          top: 0;
+          /*top: 0;*/
           bottom: 0;
           left: 0;
           right: 0;
+          transform: scale(1.4);
+
         }
 
         &:hover {
           img {
-            transform: scale(1.2);
+            transform: scale(1.4);
           }
         }
       }
@@ -440,7 +697,7 @@
       line-height: 31px;
       text-align: center;
       margin-bottom: 28px;
-      color: #212121;
+      color: #001F84;
 
 
 
@@ -472,7 +729,7 @@
       gap: 12px;
 
       .icone-rede {
-        img{
+        img {
           width: 62px;
         }
       }

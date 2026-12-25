@@ -58,10 +58,10 @@
 	<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/tiny-slider/2.9.2/tiny-slider.css">
 
 	<link rel="stylesheet" href="https://use.typekit.net/xje4qmf.css">
+	<link rel="stylesheet" type="text/css" href="<?= get_stylesheet_directory_uri(); ?>/dist/css/style.css">
 
 	<link rel="stylesheet" type="text/css" href="<?= get_stylesheet_directory_uri(); ?>/dist/css/lightbox.min.css">
 
-	<link rel="stylesheet" type="text/css" href="<?= get_stylesheet_directory_uri(); ?>/dist/css/style.css">
 
 
 
@@ -111,19 +111,19 @@
 							<li class="nav-item">
 
 								<a aria-current="page" class="nav-link"
-									href="https://hirudoid.com.br/hirublog/">Blog</a>
+									href="<?= get_site_url() ?>/blog/">Blog</a>
 
 							</li>
 
 							<li class="nav-item">
 
-								<a class="nav-link" href="https://hirudoid.com.br/duvidas/">Dúvidas</a>
+								<a class="nav-link" href="<?= get_site_url() ?>/duvidas/">Dúvidas</a>
 
 							</li>
 
 							<li class="nav-item">
 
-								<a class="nav-cta" href="https://hirudoid.com.br/onde-comprar/">Onde Comprar</a>
+								<a class="nav-cta" href="<?= get_site_url() ?>/onde-comprar/">Onde Comprar</a>
 
 							</li>
 
